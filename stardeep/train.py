@@ -83,8 +83,11 @@ def _save_checkpoint(
         "config": {
             "vocab_size": model.vocab_size,
             "d_model": model.d_model,
-            "n_layers": len(model.blocks.layers),
+            "n_heads": model.n_heads,
+            "n_layers": model.n_layers,
+            "d_ff": model.d_ff,
             "max_seq_len": model.max_seq_len,
+            "dropout": model.dropout,
         },
     }
     torch.save(payload, path)
@@ -99,8 +102,11 @@ def load_checkpoint(
     model = TinyTransformerLM(
         vocab_size=cfg["vocab_size"],
         d_model=cfg["d_model"],
+        n_heads=cfg["n_heads"],
         n_layers=cfg["n_layers"],
+        d_ff=cfg["d_ff"],
         max_seq_len=cfg["max_seq_len"],
+        dropout=cfg["dropout"],
     )
     model.load_state_dict(payload["model_state"])
     model.to(device)
@@ -131,6 +137,10 @@ def train_model(
     def _loss(pairs: list[tuple[list[int], list[int]]], n: int) -> torch.Tensor:
         idxs = [rng.randrange(len(pairs)) for _ in range(min(n, len(pairs)))]
         inputs, targets = collate_batch([pairs[i] for i in idxs], tokenizer.pad_id)
+        # Match the model's left-truncation to the last max_seq_len tokens.
+        limit = model.max_seq_len
+        inputs = inputs[:, -limit:]
+        targets = targets[:, -limit:]
         logits = model(inputs.to(device))
         return F.cross_entropy(
             logits.reshape(-1, logits.size(-1)),

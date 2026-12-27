@@ -21,6 +21,10 @@ class TinyTransformerLM(nn.Module):
         self.vocab_size = vocab_size
         self.max_seq_len = max_seq_len
         self.d_model = d_model
+        self.n_heads = n_heads
+        self.n_layers = n_layers
+        self.d_ff = d_ff
+        self.dropout = dropout
 
         self.tok_emb = nn.Embedding(vocab_size, d_model)
         self.pos_emb = nn.Embedding(max_seq_len, d_model)
