@@ -52,6 +52,11 @@ a general coding assistant.
 - Machine: CPU only, ~3.6 GB RAM, Python 3.14, PyTorch 2.16 CPU wheel.
 - Repository currently empty. Code lives in `stardeep/`.
 - Deterministic training seed for reproducibility.
+- **Training happens on another machine (future).** On this machine we build
+  the code and run the test suite only; we do not run the full training CLI
+  here. The training entry point must therefore be portable (CPU/GPU,
+  configurable paths, no machine-specific assumptions) so it can be copied or
+  cloned and run elsewhere later. (Optional/forward-looking requirement.)
 
 ## Approaches considered
 
@@ -145,9 +150,14 @@ requirements.txt
   to ~1,000 steps depending on convergence; seed fixed.
 - Validation evaluation every N steps (classification accuracy + loss).
 - Saves best checkpoint to `checkpoints/model.pt` including weights and
-  vocabulary.
+  vocabulary (paths configurable via CLI flags).
 - Joint loss weights generation and classification losses equally by default
   (configurable flag).
+- Device selection is automatic (`cuda` if available, else CPU) with an
+  override flag, so the same command works on the future training machine.
+- The full training CLI is **not** run on this machine; only the automated
+  tests run here. The small-batch overfit test remains as a fast test-only
+  check that the training loop learns.
 
 ### Evaluation and generation
 
@@ -181,5 +191,7 @@ requirements.txt
 - Fill in concrete template snippets and tune the exact model dimensions to hit
   ~45k parameters.
 - Choose exact training steps/learning rate based on observed convergence.
-- Implement and run the tests; report final parameter count, accuracy, and
-  sample outputs.
+- Implement and run the tests; report final parameter count.
+- Leave the full training/evaluation/generation run for the future training
+  machine; document the exact commands in the README instead of running them
+  here.
