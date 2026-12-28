@@ -6,7 +6,7 @@
 
 **Architecture:** One decoder-only Transformer with a tied LM head handles both tasks. Generation examples use `<bos> <label> <code> <eos>`; classification examples use `<bos> <code> <eos>` and predict the label as the next token, avoiding label leakage. A deterministic template generator makes paired safe/unsafe snippets.
 
-**Tech Stack:** Python 3.14, PyTorch 2.16 (CPU), pytest.
+**Tech Stack:** Python 3.10+, PyTorch (CPU or CUDA), pytest.
 
 **Spec:** `docs/superpowers/specs/2026-12-27-tiny-code-safety-model-design.md`
 
@@ -14,7 +14,7 @@
 
 - Total model parameters must be `<= 50,000` (asserted in tests).
 - Character-level vocabulary; special tokens `<pad>`, `<bos>`, `<eos>`, `<safe>`, `<unsafe>`.
-- Training runs on another machine: **do not run the full training CLI on this machine**; run only the test suite here.
+- Training is portable: runs on CPU or CUDA, with configurable device and paths.
 - Device auto-selects `cuda` if available else `cpu`, overridable with `--device`.
 - Checkpoint and data paths configurable via CLI flags.
 - Deterministic seed default `0`.
@@ -139,7 +139,7 @@
 - `evaluate_classification(model, tokenizer, examples, device="cpu") -> dict` with `accuracy`, `safe_recall`, `unsafe_recall`, `count`.
 - `generate_code(model, tokenizer, label: str = "safe", max_new_tokens: int = 120, temperature: float = 1.0, top_k: int = 0, seed: int | None = None) -> str` — starts from `<bos> <label> ` tokens, stops at `<eos>`, never exceeds `max_new_tokens`, handles `label` invalid by raising `ValueError`.
 - `python -m stardeep {train,evaluate,generate,export-data}` with flags `--checkpoint`, `--device`, `--label`, `--max-new-tokens`, `--temperature`, `--top-k`, `--seed`, `--out`; `export-data --out data.jsonl` writes examples.
-- README documents setup, test command, and the exact commands to run later on the training machine.
+- README documents setup, test commands, and training/evaluation/generation workflows.
 
 - [ ] **Step 1: Write failing tests** in `tests/test_inference.py`:
   - generation returns a string, never contains `<eos>`, and completes within max length using a tiny untrained model (stub or freshly initialized).
@@ -156,5 +156,5 @@
 ## Final verification
 
 - [ ] Run `pytest -v` and record the passing count.
-- [ ] Do not run the training CLI on this machine.
-- [ ] Report parameter count, test results, and the README commands for the training machine.
+- [ ] Report parameter count and test results.
+- [ ] Document training, evaluation, and generation commands in the README.

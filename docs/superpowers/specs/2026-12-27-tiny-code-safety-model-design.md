@@ -7,8 +7,8 @@ Status: proposed (awaiting user approval)
 
 Build a first, from-scratch AI model in Python to learn the full language-model
 pipeline end to end: dataset -> tokenizer -> transformer -> training loop ->
-evaluation -> sampling. The model is tiny (about 50,000 parameters), runs on a
-CPU-only machine, and focuses narrowly on two jobs:
+evaluation -> sampling. The model is tiny (about 50,000 parameters), runs on
+standard CPU or GPU hardware, and focuses narrowly on two jobs:
 
 1. **Safety-aware behavior (A):** read a short Python snippet and say whether
    it is `safe` or `unsafe`.
@@ -49,14 +49,12 @@ a general coding assistant.
 
 ## Constraints
 
-- Machine: CPU only, ~3.6 GB RAM, Python 3.14, PyTorch 2.16 CPU wheel.
-- Repository currently empty. Code lives in `stardeep/`.
+- Runs on standard Python 3.10+ environments with PyTorch; CPU is sufficient
+  and CUDA is used automatically when available.
+- Code lives in `stardeep/`.
 - Deterministic training seed for reproducibility.
-- **Training happens on another machine (future).** On this machine we build
-  the code and run the test suite only; we do not run the full training CLI
-  here. The training entry point must therefore be portable (CPU/GPU,
-  configurable paths, no machine-specific assumptions) so it can be copied or
-  cloned and run elsewhere later. (Optional/forward-looking requirement.)
+- Training entry points are portable: device selection, checkpoint paths, and
+  data paths are configurable with no environment-specific assumptions.
 
 ## Approaches considered
 
@@ -154,10 +152,9 @@ requirements.txt
 - Joint loss weights generation and classification losses equally by default
   (configurable flag).
 - Device selection is automatic (`cuda` if available, else CPU) with an
-  override flag, so the same command works on the future training machine.
-- The full training CLI is **not** run on this machine; only the automated
-  tests run here. The small-batch overfit test remains as a fast test-only
-  check that the training loop learns.
+  override flag, so the same command works on any supported hardware.
+- A small-batch overfit test provides a fast check that the training loop
+  learns without requiring a full training run.
 
 ### Evaluation and generation
 
@@ -192,6 +189,4 @@ requirements.txt
   ~45k parameters.
 - Choose exact training steps/learning rate based on observed convergence.
 - Implement and run the tests; report final parameter count.
-- Leave the full training/evaluation/generation run for the future training
-  machine; document the exact commands in the README instead of running them
-  here.
+- Document the training, evaluation, and generation commands in the README.
