@@ -4,7 +4,7 @@ A compact, from-scratch character-level Transformer for **code safety analysis a
 
 > **Status:** Research/educational prototype. Not a production security tool.
 
-![stardeep parameter count comparison](docs/assets/model-size-comparison.svg)
+![stardeep design comparison](docs/assets/model-size-comparison.svg)
 
 ## Highlights
 

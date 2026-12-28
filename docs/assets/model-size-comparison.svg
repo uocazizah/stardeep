@@ -1,58 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
-  <title id="title">stardeep model size comparison</title>
-  <desc id="desc">Black and white chart comparing stardeep at 49.6 thousand parameters with DistilBERT 66 million, GPT-2 small 124 million, SmolLM 135 million, GPT-2 medium 355 million, Qwen2.5 0.5B 494 million, and TinyLlama 1.1 billion parameters. Illustrative size comparison, not a quality benchmark.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc">
+  <title id="title">stardeep design comparison table</title>
+  <desc id="desc">A clean comparison table contrasting stardeep with GPT-2 small, SmolLM 135M, Qwen2.5 0.5B, and TinyLlama 1.1B across parameters, vocabulary, context length, safety classification, code generation, training approach, and benchmark status. Design facts only; benchmark accuracy is pending.</desc>
 
-  <rect width="1200" height="780" fill="#ffffff"/>
+  <rect width="1200" height="860" fill="#ffffff"/>
 
-  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" fill="#000000">
-    <text x="64" y="78" font-size="38" font-weight="700">stardeep — Model Size Comparison</text>
-    <text x="64" y="112" font-size="18" fill="#444444">Parameter count on a log scale · illustrative only, not a quality benchmark</text>
-    <line x1="64" y1="136" x2="1136" y2="136" stroke="#000000" stroke-width="2"/>
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" fill="#1a1a1a">
+    <!-- table body background -->
+    <rect x="25" y="32" width="1150" height="720" fill="#ffffff" stroke="#b0b0b0" stroke-width="1.5"/>
 
-    <text x="64" y="176" font-size="16" font-weight="700">MODEL</text>
-    <text x="900" y="176" font-size="16" font-weight="700">PARAMETERS</text>
-    <line x1="64" y1="190" x2="1136" y2="190" stroke="#000000" stroke-width="1"/>
+    <!-- highlighted stardeep column -->
+    <rect x="375" y="32" width="160" height="720" fill="#f3d2c1"/>
+    <rect x="375" y="32" width="160" height="720" fill="none" stroke="#d9774e" stroke-width="2.5"/>
 
-    <!-- rows: scale is log10; bar start x=330 -->
-    <g font-size="20">
-      <text x="64" y="236" font-weight="700">stardeep</text>
-      <rect x="330" y="216" width="90" height="26" fill="#000000"/>
-      <text x="900" y="236" font-weight="700">49.6K</text>
-      <line x1="64" y1="258" x2="1136" y2="258" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="302">DistilBERT</text>
-      <rect x="330" y="282" width="255" height="26" fill="#000000"/>
-      <text x="900" y="302">66M</text>
-      <line x1="64" y1="324" x2="1136" y2="324" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="368">GPT-2 small</text>
-      <rect x="330" y="348" width="320" height="26" fill="#000000"/>
-      <text x="900" y="368">124M</text>
-      <line x1="64" y1="390" x2="1136" y2="390" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="434">SmolLM 135M</text>
-      <rect x="330" y="414" width="326" height="26" fill="#000000"/>
-      <text x="900" y="434">135M</text>
-      <line x1="64" y1="456" x2="1136" y2="456" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="500">GPT-2 medium</text>
-      <rect x="330" y="480" width="435" height="26" fill="#000000"/>
-      <text x="900" y="500">355M</text>
-      <line x1="64" y1="522" x2="1136" y2="522" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="566">Qwen2.5 0.5B</text>
-      <rect x="330" y="546" width="485" height="26" fill="#000000"/>
-      <text x="900" y="566">494M</text>
-      <line x1="64" y1="588" x2="1136" y2="588" stroke="#cccccc" stroke-width="1"/>
-
-      <text x="64" y="632">TinyLlama 1.1B</text>
-      <rect x="330" y="612" width="640" height="26" fill="#000000"/>
-      <text x="900" y="632">1.1B</text>
-      <line x1="64" y1="654" x2="1136" y2="654" stroke="#000000" stroke-width="1"/>
+    <!-- column headers -->
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="455" y="72">stardeep</text>
+      <text x="615" y="72">GPT-2 small</text>
+      <text x="775" y="72">SmolLM 135M</text>
+      <text x="935" y="72">Qwen2.5 0.5B</text>
+      <text x="1095" y="72">TinyLlama 1.1B</text>
     </g>
 
-    <rect x="64" y="690" width="1072" height="54" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-    <text x="84" y="713" font-size="15" font-weight="700">stardeep is about 2,500× smaller than GPT-2 small and about 22,000× smaller than TinyLlama 1.1B.</text>
-    <text x="84" y="733" font-size="14" fill="#444444">Educational prototype: tokenizer → dataset → Transformer → training → evaluation → sampling.</text>
+    <!-- horizontal grid lines -->
+    <g stroke="#b0b0b0" stroke-width="1">
+      <line x1="25" y1="97" x2="1175" y2="97"/>
+      <line x1="25" y1="175" x2="1175" y2="175"/>
+      <line x1="25" y1="253" x2="1175" y2="253"/>
+      <line x1="25" y1="331" x2="1175" y2="331"/>
+      <line x1="25" y1="409" x2="1175" y2="409"/>
+      <line x1="25" y1="487" x2="1175" y2="487"/>
+      <line x1="25" y1="565" x2="1175" y2="565"/>
+      <line x1="25" y1="643" x2="1175" y2="643"/>
+      <line x1="25" y1="721" x2="1175" y2="721"/>
+    </g>
+
+    <!-- vertical grid lines -->
+    <g stroke="#b0b0b0" stroke-width="1">
+      <line x1="375" y1="32" x2="375" y2="752"/>
+      <line x1="535" y1="32" x2="535" y2="752"/>
+      <line x1="695" y1="32" x2="695" y2="752"/>
+      <line x1="855" y1="32" x2="855" y2="752"/>
+      <line x1="1015" y1="32" x2="1015" y2="752"/>
+    </g>
+    <rect x="375" y="32" width="160" height="720" fill="none" stroke="#d9774e" stroke-width="2.5"/>
+
+    <!-- metric labels -->
+    <g>
+      <text x="45" y="128" font-size="19" font-weight="700">Parameters</text>
+      <text x="45" y="150" font-size="15" fill="#555555">Trainable size</text>
+
+      <text x="45" y="206" font-size="19" font-weight="700">Architecture</text>
+      <text x="45" y="228" font-size="15" fill="#555555">Self-attention</text>
+
+      <text x="45" y="284" font-size="19" font-weight="700">Vocabulary</text>
+      <text x="45" y="306" font-size="15" fill="#555555">Tokenization scheme</text>
+
+      <text x="45" y="362" font-size="19" font-weight="700">Context length</text>
+      <text x="45" y="384" font-size="15" fill="#555555">Maximum input window</text>
+
+      <text x="45" y="440" font-size="19" font-weight="700">Safety classification</text>
+      <text x="45" y="462" font-size="15" fill="#555555">Safe vs. unsafe labels</text>
+
+      <text x="45" y="518" font-size="19" font-weight="700">Code generation</text>
+      <text x="45" y="540" font-size="15" fill="#555555">Output scope</text>
+
+      <text x="45" y="596" font-size="19" font-weight="700">Training approach</text>
+      <text x="45" y="618" font-size="15" fill="#555555">Starting point</text>
+
+      <text x="45" y="674" font-size="19" font-weight="700">Task benchmark accuracy</text>
+      <text x="45" y="696" font-size="15" fill="#555555">Pending full training run</text>
+    </g>
+
+    <!-- row 1 parameters -->
+    <g font-size="19" text-anchor="middle">
+      <text x="455" y="142" font-weight="700">49.6K</text>
+      <text x="615" y="142">124M</text>
+      <text x="775" y="142">135M</text>
+      <text x="935" y="142">494M</text>
+      <text x="1095" y="142">1.1B</text>
+    </g>
+
+    <!-- row 2 architecture -->
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="220">Decoder-only</text>
+      <text x="615" y="220">Decoder-only</text>
+      <text x="775" y="220">Decoder-only</text>
+      <text x="935" y="220">Decoder-only</text>
+      <text x="1095" y="220">Decoder-only</text>
+    </g>
+
+    <!-- row 3 vocabulary -->
+    <rect x="380" y="263" width="150" height="46" fill="#dcdcd4"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="291" font-weight="600">Character-level</text>
+      <text x="615" y="291">BPE</text>
+      <text x="775" y="291">BPE</text>
+      <text x="935" y="291">BPE</text>
+      <text x="1095" y="291">SentencePiece</text>
+    </g>
+    <text x="455" y="311" font-size="13" fill="#555555" text-anchor="middle">85 tokens</text>
+
+    <!-- row 4 context -->
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="378">160 characters</text>
+      <text x="615" y="378">1,024 tokens</text>
+      <text x="775" y="378">2,048 tokens</text>
+      <text x="935" y="378">32K tokens</text>
+      <text x="1095" y="378">2,048 tokens</text>
+    </g>
+
+    <!-- row 5 safety classification -->
+    <rect x="380" y="420" width="150" height="46" fill="#dcdcd4"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="448" font-weight="600">Built-in</text>
+      <text x="615" y="448">Not targeted</text>
+      <text x="775" y="448">Not targeted</text>
+      <text x="935" y="448">Not targeted</text>
+      <text x="1095" y="448">Not targeted</text>
+    </g>
+
+    <!-- row 6 code generation -->
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="526">Narrow patterns</text>
+      <text x="615" y="526">General</text>
+      <text x="775" y="526">General</text>
+      <text x="935" y="526">General</text>
+      <text x="1095" y="526">General</text>
+    </g>
+
+    <!-- row 7 training approach -->
+    <rect x="380" y="577" width="150" height="46" fill="#dcdcd4"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="455" y="605" font-weight="600">From scratch</text>
+      <text x="615" y="605">Pretrained</text>
+      <text x="775" y="605">Pretrained</text>
+      <text x="935" y="605">Pretrained</text>
+      <text x="1095" y="605">Pretrained</text>
+    </g>
+
+    <!-- row 8 benchmark -->
+    <g font-size="18" text-anchor="middle">
+      <text x="455" y="682" font-weight="600">Pending</text>
+      <text x="615" y="682">—</text>
+      <text x="775" y="682">—</text>
+      <text x="935" y="682">—</text>
+      <text x="1095" y="682">—</text>
+    </g>
+
+    <!-- footnotes -->
+    <text x="25" y="790" font-size="14" fill="#444444">Design comparison only — not a measured quality benchmark. Task accuracy for stardeep is pending a full training run; comparable public scores are not reported here.</text>
+    <text x="25" y="814" font-size="14" fill="#444444">stardeep is an educational prototype built around tokenizer → dataset → Transformer → training → evaluation → sampling. Parameter counts are approximate for reference.</text>
   </g>
 </svg>
