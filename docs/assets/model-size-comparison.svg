@@ -90,7 +90,6 @@
     </g>
 
     <!-- row 3 vocabulary -->
-    <rect x="380" y="263" width="150" height="46" fill="#dcdcd4"/>
     <g font-size="17" text-anchor="middle">
       <text x="455" y="291" font-weight="600">Character-level</text>
       <text x="615" y="291">BPE</text>
@@ -110,7 +109,6 @@
     </g>
 
     <!-- row 5 safety classification -->
-    <rect x="380" y="420" width="150" height="46" fill="#dcdcd4"/>
     <g font-size="17" text-anchor="middle">
       <text x="455" y="448" font-weight="600">Built-in</text>
       <text x="615" y="448">Not targeted</text>
@@ -129,7 +127,6 @@
     </g>
 
     <!-- row 7 training approach -->
-    <rect x="380" y="577" width="150" height="46" fill="#dcdcd4"/>
     <g font-size="17" text-anchor="middle">
       <text x="455" y="605" font-weight="600">From scratch</text>
       <text x="615" y="605">Pretrained</text>
