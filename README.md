@@ -120,6 +120,18 @@ python3 -m stardeep export-data --out data.jsonl
 
 Writes one JSON object per line with keys `code`, `label`, `family`, and `pair_id`.
 
+## Training Experiments on GitHub Actions
+
+The `Training experiment` workflow (`.github/workflows/training.yml`) runs a
+manual, CPU-only training job with configurable steps, batch size, learning
+rate, and seed. Trigger it from the **Actions** tab or with the GitHub CLI:
+
+```bash
+gh workflow run training.yml -f steps=120 -f batch_size=16 -f lr=0.003 -f seed=0
+```
+
+The trained checkpoint is uploaded as a workflow artifact and kept for 14 days.
+
 ## Testing
 
 ```bash

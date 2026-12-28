@@ -1,0 +1,81 @@
+name: Training experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Number of training steps"
+        required: true
+        default: "120"
+        type: string
+      batch_size:
+        description: "Batch size"
+        required: true
+        default: "16"
+        type: string
+      lr:
+        description: "Learning rate"
+        required: true
+        default: "0.003"
+        type: string
+      seed:
+        description: "Random seed"
+        required: true
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: training-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  train:
+    name: Train on CPU
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install PyTorch CPU
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+
+      - name: Train model
+        run: |
+          python -m stardeep train \
+            --steps "${{ inputs.steps }}" \
+            --batch-size "${{ inputs.batch_size }}" \
+            --lr "${{ inputs.lr }}" \
+            --seed "${{ inputs.seed }}" \
+            --device cpu \
+            --checkpoint checkpoints/model.pt | tee train.log
+          echo '### Training' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat train.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Evaluate model
+        run: |
+          python -m stardeep evaluate \
+            --checkpoint checkpoints/model.pt \
+            --device cpu | tee eval.json
+          echo '### Evaluation' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat eval.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint-${{ github.run_number }}
+          path: checkpoints/model.pt
+          retention-days: 14
