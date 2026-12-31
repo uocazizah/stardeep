@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc">
   <title id="title">stardeep design comparison table</title>
-  <desc id="desc">A clean comparison table contrasting stardeep with GPT-2 small, SmolLM 135M, Qwen2.5 0.5B, and TinyLlama 1.1B across parameters, vocabulary, context length, safety classification, code generation, training approach, and benchmark status. Design facts only; benchmark accuracy is pending.</desc>
+  <desc id="desc">A clean comparison table contrasting stardeep with GPT-2 small, SmolLM 135M, Qwen2.5 0.5B, and TinyLlama 1.1B across parameters, vocabulary, context length, safety classification, code generation, training approach, and benchmark status. Design facts only; stardeep accuracy measured after a score-based training run.</desc>
 
   <rect width="1200" height="860" fill="#ffffff"/>
 
@@ -68,7 +68,7 @@
       <text x="45" y="618" font-size="15" fill="#555555">Starting point</text>
 
       <text x="45" y="674" font-size="19" font-weight="700">Task benchmark accuracy</text>
-      <text x="45" y="696" font-size="15" fill="#555555">Pending full training run</text>
+      <text x="45" y="696" font-size="15" fill="#555555">Measured after training run</text>
     </g>
 
     <!-- row 1 parameters -->
@@ -137,7 +137,8 @@
 
     <!-- row 8 benchmark -->
     <g font-size="18" text-anchor="middle">
-      <text x="455" y="682" font-weight="600">Pending</text>
+      <text x="455" y="682" font-weight="600">0.63 acc</text>
+      <text x="455" y="702" font-size="13" fill="#555555" text-anchor="middle">safe 0.50 · unsafe 0.75</text>
       <text x="615" y="682">—</text>
       <text x="775" y="682">—</text>
       <text x="935" y="682">—</text>
@@ -145,7 +146,7 @@
     </g>
 
     <!-- footnotes -->
-    <text x="25" y="790" font-size="14" fill="#444444">Design comparison only — not a measured quality benchmark. Task accuracy for stardeep is pending a full training run; comparable public scores are not reported here.</text>
+    <text x="25" y="790" font-size="14" fill="#444444">Design comparison only — not a measured quality benchmark. stardeep accuracy measured after a score-based Kaggle training run (600 steps): acc 0.625, safe recall 0.50, unsafe recall 0.75.</text>
     <text x="25" y="814" font-size="14" fill="#444444">stardeep is an educational prototype built around tokenizer → dataset → Transformer → training → evaluation → sampling. Parameter counts are approximate for reference.</text>
   </g>
 </svg>
